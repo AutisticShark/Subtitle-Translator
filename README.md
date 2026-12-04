@@ -152,4 +152,4 @@ Set `TEST_DATABASE_URL` to a **disposable** PostgreSQL, MariaDB, or MySQL databa
 
 The publish workflow builds `linux/amd64` and `linux/arm64` images. GHCR publishing is always enabled. Docker Hub is optional and requires all three settings: `DOCKERHUB_IMAGE`, `DOCKERHUB_USERNAME`, and `DOCKERHUB_TOKEN`. Missing or partial configuration never emits an empty metadata image; invalid repository names fail early.
 
-Pushes to `main` publish `dev`; `v*` tags publish release versions. Publication and release tagging remain separate from local development and testing.
+Pushes to `main` publish `edge`; `v*` tags publish release versions. Publication and release tagging remain separate from local development and testing.
