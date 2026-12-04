@@ -73,7 +73,7 @@ func TestEchoJobEndToEndWithDownloadsAndArchive(t *testing.T) {
 	}
 	outputs := job["outputs"].([]any)
 	names := []string{outputs[0].(map[string]any)["name"].(string), outputs[1].(map[string]any)["name"].(string)}
-	if names[0] != "字幕 第1話.ja.srt" || names[1] != "字幕 第1話.zh.tw.srt" {
+	if names[0] != "字幕 第1話.ja.srt" || names[1] != "字幕 第1話.zh-tw.srt" {
 		t.Fatalf("output names %v", names)
 	}
 	if _, err := os.Stat(filepath.Join(env.server.jobsDir, jobID, "source.srt")); err != nil {

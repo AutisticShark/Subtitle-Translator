@@ -31,13 +31,14 @@ func TestLanguageTable(t *testing.T) {
 		}
 	}
 	equal(t, Languages["zh-TW"], Language{
-		Suffix: ".zh.tw", Name: "Traditional Chinese (Taiwan)", DeepL: "ZH-HANT",
+		Suffix: ".zh-tw", Name: "Traditional Chinese (Taiwan)", DeepL: "ZH-HANT",
 		Style: "Use Taiwan Mandarin vocabulary and idiom, not Chinese vocabulary " +
 			"mechanically converted to traditional glyphs. Use Taiwan full-width " +
 			"punctuation conventions.",
 	})
+	equal(t, Languages["zh-CN"].Suffix, ".zh-cn")
 	equal(t, Languages["zh-CN"].Style, "Use Chinese Mandarin vocabulary and standard simplified punctuation.")
-	equal(t, Languages["pt-BR"], Language{Suffix: ".pt.br", Name: "Brazilian Portuguese", DeepL: "PT-BR"})
+	equal(t, Languages["pt-BR"], Language{Suffix: ".pt-br", Name: "Brazilian Portuguese", DeepL: "PT-BR"})
 	for code, language := range Languages {
 		if code != "zh-TW" && code != "zh-CN" && language.Style != "" {
 			t.Errorf("%s has unexpected style", code)
@@ -50,9 +51,9 @@ func TestLanguageTable(t *testing.T) {
 
 func TestTranslatedFilename(t *testing.T) {
 	for _, tc := range []struct{ name, target, want string }{
-		{"show.en.ass", "zh-TW", "show.zh.tw.ass"},
+		{"show.en.ass", "zh-TW", "show.zh-tw.ass"},
 		{"SHOW.ENGLISH.VTT", "ja", "SHOW.ja.vtt"},
-		{"movie.eng.srt", "pt-BR", "movie.pt.br.srt"},
+		{"movie.eng.srt", "pt-BR", "movie.pt-br.srt"},
 		{"movie.srt", "de", "movie.de.srt"},
 		{"movie.EN.SRT", "fr", "movie.fr.srt"},
 		{"a.b.c.srt", "es", "a.b.c.es.srt"},
@@ -61,15 +62,15 @@ func TestTranslatedFilename(t *testing.T) {
 		{"dir/sub/show.en.srt", "it", "show.it.srt"},
 		{"noext", "ru", "noext.ru"},
 		{".srt", "nl", ".srt.nl"},
-		{"x.en.srt", "unknown-XX", "x.unknown.xx.srt"},
-		{"字幕.en.srt", "zh-CN", "字幕.zh.cn.srt"},
+		{"x.en.srt", "unknown-XX", "x.unknown-xx.srt"},
+		{"字幕.en.srt", "zh-CN", "字幕.zh-cn.srt"},
 		{"x.srt.", "pl", "x.srt..pl"},
 	} {
 		if got := TranslatedFilename(tc.name, tc.target); got != tc.want {
 			t.Errorf("TranslatedFilename(%q, %q) = %q, want %q", tc.name, tc.target, got, tc.want)
 		}
 	}
-	equal(t, TranslatedFilenameSuffix("show.en.ass", ".zh.tw"), "show.zh.tw.ass")
+	equal(t, TranslatedFilenameSuffix("show.en.ass", ".zh-tw"), "show.zh-tw.ass")
 }
 
 func TestTranslateSRTWithEcho(t *testing.T) {

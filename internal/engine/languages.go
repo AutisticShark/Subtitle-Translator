@@ -8,7 +8,7 @@ import (
 
 // Language describes one target language.
 type Language struct {
-	// Suffix is inserted before the file extension: show.srt -> show.zh.tw.srt.
+	// Suffix is inserted before the file extension: show.srt -> show.zh-tw.srt.
 	Suffix string
 	// Name is the English display name, also used in the LLM prompt.
 	Name string
@@ -22,7 +22,7 @@ type Language struct {
 // Google provider sends the key itself as the target.
 var Languages = map[string]Language{
 	"zh-TW": {
-		Suffix: ".zh.tw",
+		Suffix: ".zh-tw",
 		Name:   "Traditional Chinese (Taiwan)",
 		DeepL:  "ZH-HANT",
 		Style: "Use Taiwan Mandarin vocabulary and idiom, not Chinese vocabulary " +
@@ -30,7 +30,7 @@ var Languages = map[string]Language{
 			"punctuation conventions.",
 	},
 	"zh-CN": {
-		Suffix: ".zh.cn",
+		Suffix: ".zh-cn",
 		Name:   "Simplified Chinese (China)",
 		DeepL:  "ZH-HANS",
 		Style:  "Use Chinese Mandarin vocabulary and standard simplified punctuation.",
@@ -41,7 +41,7 @@ var Languages = map[string]Language{
 	"fr":    {Suffix: ".fr", Name: "French", DeepL: "FR"},
 	"de":    {Suffix: ".de", Name: "German", DeepL: "DE"},
 	"it":    {Suffix: ".it", Name: "Italian", DeepL: "IT"},
-	"pt-BR": {Suffix: ".pt.br", Name: "Brazilian Portuguese", DeepL: "PT-BR"},
+	"pt-BR": {Suffix: ".pt-br", Name: "Brazilian Portuguese", DeepL: "PT-BR"},
 	"ru":    {Suffix: ".ru", Name: "Russian", DeepL: "RU"},
 	"nl":    {Suffix: ".nl", Name: "Dutch", DeepL: "NL"},
 	"pl":    {Suffix: ".pl", Name: "Polish", DeepL: "PL"},
@@ -68,20 +68,20 @@ var englishSuffixRE = regexp.MustCompile(`(?i)\.(?:en|eng|english)$`)
 // TranslatedFilename names the output file for a source file name and target
 // language: a trailing .en/.eng/.english is dropped from the stem (case
 // insensitive), the language suffix is added, and the extension is lowered:
-// "show.en.ass" + zh-TW -> "show.zh.tw.ass". A directory part of filename is
+// "show.en.ass" + zh-TW -> "show.zh-tw.ass". A directory part of filename is
 // ignored. An unknown target falls back to a suffix derived from its code.
 func TranslatedFilename(filename, target string) string {
 	suffix := ""
 	if language, ok := Languages[target]; ok {
 		suffix = language.Suffix
 	} else if target != "" {
-		suffix = "." + strings.ToLower(strings.ReplaceAll(target, "-", "."))
+		suffix = "." + strings.ToLower(target)
 	}
 	return TranslatedFilenameSuffix(filename, suffix)
 }
 
 // TranslatedFilenameSuffix is TranslatedFilename with an explicit language
-// suffix such as ".zh.tw".
+// suffix such as ".zh-tw".
 func TranslatedFilenameSuffix(filename, languageSuffix string) string {
 	stem, extension := splitName(filename)
 	stem = englishSuffixRE.ReplaceAllString(stem, "")
