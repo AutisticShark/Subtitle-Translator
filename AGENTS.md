@@ -93,6 +93,8 @@ For authentication, quotas, jobs, or startup changes, include concurrent HTTP re
 
 Publishing tests must cover GHCR-only, complete Docker Hub configuration, partial configuration, and invalid repository names. Never pass an empty image name to `docker/metadata-action`, even with `enable=false`. Run actionlint when workflows change. Test the production container's health probe, non-root process, default volume ownership upgrade, and both IP stacks.
 
+Never pin by SHA: reference GitHub Actions by version tag (`actions/checkout@v7`) and container images by tag (`golang:1.27.4-alpine`), never by commit SHA or `@sha256:` digest, in workflows, Dockerfiles, and Compose files. Do not add SHA pins as an audit or hardening step either; Dependabot keeps the tags current.
+
 ## Commits
 
 Commit directly on `main`, never a feature branch; push only when the user asks. Use Conventional Commits with an imperative summary and a body explaining why. Split independent work by kind: dependency-only refreshes in `chore(deps)`, fixes per area with their tests/locales, features with their tests/configuration/documentation, and retrospectives/agent rules in a docs commit. An atomic runtime migration must keep its new source, dependency manifests, frontend, container, and CI together so every commit is usable.
