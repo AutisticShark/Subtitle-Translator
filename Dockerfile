@@ -20,7 +20,7 @@ ARG VERSION=dev
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath \
     -ldflags="-s -w -X main.version=$VERSION" -o /out/subtitle-translator ./cmd/subtitle-translator
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 RUN apk add --no-cache ca-certificates tzdata su-exec \
     && addgroup -S -g 1000 app && adduser -S -D -H -u 1000 -G app app \
     && mkdir -p /app/data && chown app:app /app/data
